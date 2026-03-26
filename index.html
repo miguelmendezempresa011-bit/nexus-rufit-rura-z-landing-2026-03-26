@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Marca deportiva y dotación empresarial colombiana con líneas B2C y B2B">
+  <title>RU+FIT Deporte y Dotación</title>
+  <style>
+    /* ── RESET ── */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { background: #0a0a0a; color: #f1f5f9; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; overflow-x: hidden; line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    img, video { max-width: 100%; display: block; }
+
+    /* ── CSS VARIABLES ── */
+    :root {
+      --primary: #e63222;
+      --accent: #ff6a1a;
+      --bg: #0a0a0a;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #e6322233;
+      --glow: #e6322288;
+      --glow-accent: #ff6a1a88;
+      --radius: 14px;
+      --radius-lg: 24px;
+    }
+
+    /* ── ANIMACIONES ── */
+    @keyframes glow-pulse {
+      0%, 100% { box-shadow: 0 0 20px var(--glow), 0 0 40px #e6322233; }
+      50%       { box-shadow: 0 0 35px var(--glow), 0 0 70px #e6322255; }
+    }
+    @keyframes glow-accent-pulse {
+      0%, 100% { box-shadow: 0 0 20px var(--glow-accent); }
+      50%       { box-shadow: 0 0 40px var(--glow-accent); }
+    }
+    @keyframes fade-in {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50%       { transform: translateY(-10px); }
+    }
+    @keyframes shimmer {
+      0%   { background-position: -200% center; }
+      100% { background-position:  200% center; }
+    }
+    @keyframes rotate-slow {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    /* ── UTILIDADES ── */
+    .fade-in   { animation: fade-in .8s ease both; }
+    .float     { animation: float 4s ease-in-out infinite; }
+    .slide-up  { opacity: 0; transform: translateY(50px); transition: opacity .7s ease, transform .7s ease; }
+    .slide-up.visible { opacity: 1; transform: translateY(0); }
+    .slide-up:nth-child(2) { transition-delay: .12s; }
+    .slide-up:nth-child(3) { transition-delay: .24s; }
+    .slide-up:nth-child(4) { transition-delay: .36s; }
+
+    .gradient-text {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .shimmer-text {
+      background: linear-gradient(90deg, var(--primary), var(--accent), var(--primary));
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 3s linear infinite;
+    }
+    .glow-box  { animation: glow-pulse 3s ease-in-out infinite; }
+    .glow-accent-box { animation: glow-accent-pulse 3s ease-in-out infinite; }
+
+    /* ── COMPONENTES REUTILIZABLES ── */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
+    .section   { padding: 5rem 1.5rem; }
+    .section-alt { padding: 5rem 1.5rem; background: #e6322207; }
+
+    .badge {
+      display: inline-block; padding: .35rem 1rem; border-radius: 999px;
+      border: 1px solid #ff6a1a44; background: #ff6a1a11;
+      font-size: .75rem; font-weight: 700; color: var(--accent);
+      text-transform: uppercase; letter-spacing: .1em;
+    }
+    .section-title { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 900; line-height: 1.15; }
+    .section-sub   { color: var(--muted); margin-top: .75rem; font-size: 1.05rem; max-width: 580px; }
+
+    .btn {
+      display: inline-block; padding: .85rem 2rem; border-radius: var(--radius);
+      font-weight: 700; font-size: 1rem; cursor: pointer; border: none;
+      transition: transform .2s, opacity .2s;
+    }
+    .btn:hover { transform: translateY(-2px); opacity: .9; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff; animation: glow-pulse 3s ease-in-out infinite;
+    }
+    .btn-outline {
+      border: 1.5px solid #e6322255; background: transparent;
+      color: var(--text); transition: border-color .3s, background .3s, transform .2s;
+    }
+    .btn-outline:hover { border-color: var(--accent); background: #ff6a1a11; transform: translateY(-2px); }
+
+    .card {
+      padding: 2rem; border-radius: var(--radius);
+      border: 1px solid #e6322222; background: #e6322208;
+      transition: border-color .3s, transform .3s, box-shadow .3s;
+    }
+    .card:hover { border-color: #e6322255; transform: translateY(-5px); box-shadow: 0 8px 30px #e6322222; }
+
+    .divider { width: 60px; height: 3px; border-radius: 999px; background: linear-gradient(90deg, var(--primary), var(--accent)); margin: 1rem 0 1.5rem; }
+
+    /* ── NAV BASE ── */
+    nav {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+      padding: 1rem 2rem; display: flex; align-items: center; justify-content: space-between;
+      background: #0a0a0acc; backdrop-filter: blur(20px);
+      border-bottom: 1px solid #e6322225; transition: background .3s;
+    }
+    nav.scrolled { background: #0a0a0af2; }
+
+    /* ── HERO BASE ── */
+    .hero { min-height: 100vh; display: flex; align-items: center; padding: 7rem 1.5rem 4rem; position: relative; overflow: hidden; }
+    .hero-noise {
+      position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse at 25% 35%, #e632221a 0%, transparent 55%),
+                  radial-gradient(ellipse at 75% 65%, #ff6a1a14 0%, transparent 55%);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .section, .section-alt { padding: 3.5rem 1rem; }
+      nav { padding: .85rem 1.25rem; }
+    }
+    @media (max-width: 480px) {
+      .btn { padding: .75rem 1.5rem; font-size: .95rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;padding:1rem 2rem;">
+      <span style="font-size:1.5rem;font-weight:900;letter-spacing:2px;" class="gradient-text">RU+FIT</span>
+      <div style="display:flex;gap:1rem;">
+        <a href="#servicios" class="btn btn-outline" style="padding:.4rem 1rem;font-size:.85rem;">Servicios</a>
+        <a href="#contacto" class="btn btn-primary" style="padding:.4rem 1rem;font-size:.85rem;">Cotizar</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" style="min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:0;padding:0;">
+    <div class="hero-noise"></div>
+    <div class="container" style="padding:6rem 2rem 4rem;z-index:2;position:relative;">
+      <span class="badge slide-up">🇨🇴 Marca Colombiana</span>
+      <h1 class="shimmer-text" style="font-size:clamp(2.2rem,5vw,3.8rem);font-weight:900;line-height:1.1;margin:1rem 0;">
+        Viste tu fuerza.<br><span class="gradient-text">Equipa tu empresa.</span>
+      </h1>
+      <p style="color:var(--muted);font-size:1.15rem;max-width:480px;margin-bottom:2rem;line-height:1.7;">
+        Ropa deportiva premium y dotación empresarial en toda Colombia. Calidad internacional, identidad local.
+      </p>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+        <a href="#contacto" class="btn btn-primary glow-box">Cotizar ahora</a>
+        <a href="#video" class="btn btn-outline">Ver en acción ▶</a>
+      </div>
+      <div style="display:flex;gap:2rem;margin-top:3rem;flex-wrap:wrap;">
+        <div><span style="font-size:1.8rem;font-weight:900;color:var(--primary);">500+</span><br><span style="color:var(--muted);font-size:.85rem;">Empresas equipadas</span></div>
+        <div class="divider" style="width:1px;height:40px;background:var(--border);"></div>
+        <div><span style="font-size:1.8rem;font-weight:900;color:var(--accent);">32</span><br><span style="color:var(--muted);font-size:.85rem;">Departamentos</span></div>
+        <div class="divider" style="width:1px;height:40px;background:var(--border);"></div>
+        <div><span style="font-size:1.8rem;font-weight:900;color:var(--primary);">100%</span><br><span style="color:var(--muted);font-size:.85rem;">Hecho en Colombia</span></div>
+      </div>
+    </div>
+    <div style="height:100vh;overflow:hidden;position:relative;">
+      <img src="./assets/images/rufit-rura-z-landing-imagen-1-2026-03-26T16-32-09.jpg" alt="RU+FIT Ropa deportiva" style="width:100%;height:100%;object-fit:cover;display:block;" />
+      <div style="position:absolute;inset:0;background:linear-gradient(to right,var(--bg) 0%,transparent 30%);"></div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section class="section-alt" id="servicios">
+    <div class="container" style="padding:5rem 2rem;">
+      <div style="text-align:center;margin-bottom:3.5rem;">
+        <span class="badge">Nuestras Líneas</span>
+        <h2 class="section-title gradient-text">Para ti. Para tu empresa.</h2>
+        <p class="section-sub">Dos líneas pensadas para personas y organizaciones que quieren verse y rendir mejor.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem;">
+        <div class="card glow-box slide-up" style="padding:2.5rem;text-align:center;">
+          <div style="font-size:3rem;margin-bottom:1rem;">🏋️</div>
+          <h3 style="font-size:1.3rem;font-weight:800;margin-bottom:.75rem;color:var(--primary);">Línea Deportiva</h3>
+          <p style="color:var(--muted);line-height:1.7;">Ropa de alto rendimiento con estilo urbano. Diseñada para entrenar duro y lucir al nivel.</p>
+          <a href="#contacto" class="btn btn-primary" style="margin-top:1.5rem;display:inline-block;">Ver colección</a>
+        </div>
+        <div class="card glow-accent-box slide-up" style="padding:2.5rem;text-align:center;border-color:var(--accent);">
+          <div style="font-size:3rem;margin-bottom:1rem;">👔</div>
+          <h3 style="font-size:1.3rem;font-weight:800;margin-bottom:.75rem;color:var(--accent);">Dotación Empresarial</h3>
+          <p style="color:var(--muted);line-height:1.7;">Uniformes corporativos con identidad de marca. Tu equipo unificado y profesional desde el primer día.</p>
+          <a href="#contacto" class="btn btn-outline" style="margin-top:1.5rem;display:inline-block;">Solicitar cotización</a>
+        </div>
+        <div class="card slide-up" style="padding:2.5rem;text-align:center;">
+          <div style="font-size:3rem;margin-bottom:1rem;">🇨🇴</div>
+          <h3 style="font-size:1.3rem;font-weight:800;margin-bottom:.75rem;">Hecho en Colombia</h3>
+          <p style="color:var(--muted);line-height:1.7;">Producción 100% local con calidad internacional. Apoyamos la industria colombiana con cada prenda.</p>
+          <a href="#contacto" class="btn btn-primary" style="margin-top:1.5rem;display:inline-block;">Conocer más</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIDEO -->
+  <section class="section" id="video">
+    <div class="container" style="padding:5rem 2rem;text-align:center;">
+      <span class="badge float">🎬 RU+FIT en movimiento</span>
+      <h2 class="section-title" style="margin:1rem 0 2.5rem;">Sentí la diferencia</h2>
+      <div class="glow-box" style="border-radius:var(--radius-lg);overflow:hidden;max-width:860px;margin:0 auto;">
+        <video autoplay muted loop playsinline style="width:100%;display:block;border-radius:var(--radius-lg);">
+          <source src="./assets/videos/rufit-rura-z-landing-video-2026-03-26T16-34-19.mp4" type="video/mp4" />
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="section-alt" id="contacto">
+    <div class="container" style="padding:5rem 2rem;text-align:center;">
+      <span class="badge">¿Listo para equiparte?</span>
+      <h2 class="section-title shimmer-text">Cotiza hoy. Entregamos en toda Colombia.</h2>
+      <p class="section-sub" style="max-width:520px;margin:0 auto 2.5rem;">Sin mínimos exagerados, con asesoría personalizada. Escríbenos y recibe tu propuesta en 24 horas.</p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+        <a href="https://wa.me/573000000000?text=Hola%2C%20quiero%20cotizar%20con%20RU%2BFIT" target="_blank" class="btn btn-primary glow-box" style="font-size:1rem;padding:.9rem 2.2rem;">💬 Cotizar por WhatsApp</a>
+        <a href="mailto:ventas@rufit.co" class="btn btn-outline" style="font-size:1rem;padding:.9rem 2.2rem;">✉️ Enviar correo</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer style="background:var(--bg);border-top:1px solid var(--border);padding:2rem;text-align:center;">
+    <span class="gradient-text" style="font-size:1.2rem;font-weight:900;letter-spacing:2px;">RU+FIT</span>
+    <p style="color:var(--muted);font-size:.85rem;margin-top:.5rem;">Deporte y Dotación · Colombia · © 2026. Todos los derechos reservados.</p>
+  </footer>
+
+  <script>
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
+    });
+  </script>
+
+
+<script>
+  // Slide-up con Intersection Observer
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.slide-up').forEach(el => io.observe(el));
+
+  // Navbar al scroll
+  const nav = document.querySelector('nav');
+  if (nav) window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Smooth scroll para links internos
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+</script>
+</body>
+</html>
